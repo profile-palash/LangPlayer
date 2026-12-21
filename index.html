@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LangPlayer — Learn languages from films and series</title>
+  <meta name="description" content="LangPlayer is a free desktop video player for learning languages. Click any subtitle word for its meaning, move through a film sentence by sentence, and follow the full transcript.">
+  <meta name="theme-color" content="#0E1417">
+  <meta property="og:title" content="LangPlayer — Learn languages from films and series">
+  <meta property="og:description" content="LangPlayer is a free desktop video player for learning languages. Click any subtitle word for its meaning, move through a film sentence by sentence, and follow the full transcript.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/langplayer.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/langplayer.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Text:wght@500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="LangPlayer home">
+        <img src="assets/img/langplayer.svg" alt="" width="32" height="32">
+        <span><span class="lp">Lang</span><span class="rest">Player</span></span>
+      </a>
+      <span class="badge" data-version hidden></span>
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="index.html#features" aria-current="page">Features</a>
+        <a href="index.html#download">Download</a>
+        <a href="guide.html">User guide</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+        <a href="feedback.html">Report / Request</a>
+        <a href="sponsor.html">Sponsor</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-coffee btn-sm" data-coffee href="https://buymeacoffee.com/palash.hossain" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg> Buy me a coffee</a>
+        <a class="btn btn-primary btn-sm" href="index.html#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Download</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Free desktop app · Linux, Windows, macOS</p>
+          <h1>Learn a language by watching the films and series you love.</h1>
+          <p class="lead">LangPlayer plays your videos and turns the subtitles into a study tool. Click any word to see what it means, jump from sentence to sentence, and read the whole transcript beside the video.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> <span data-hero-os="linux" hidden>Download for Linux</span><span data-hero-os="windows" hidden>Download for Windows</span><span data-hero-os="macos" hidden>Download for macOS</span><span data-hero-os="any" id="hero-any">Download LangPlayer</span></a>
+            <a class="btn btn-secondary" href="guide.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Read the user guide</a>
+          </div>
+          <div class="platforms" aria-label="Available for"><span>Linux · AppImage</span><span>Windows 10/11 · zip</span><span>macOS 12+ · dmg</span></div>
+        </div>
+        <figure class="shot">
+          <img src="assets/img/study.png" width="1440" height="900" alt="LangPlayer Study layout: the video on the left, the current Spanish subtitle with its English translation below, and the full transcript on the right" fetchpriority="high">
+          <figcaption>Study layout: video, the current line with its translation, and the full transcript.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Features</p>
+          <h2>Made for understanding what you watch</h2>
+          <p>Stop pausing to look words up in another app. Everything you need to follow a scene is in the player.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 4 7.07 17 2.51-7.39L21 11.07z"/></svg></div><h3>Click any word</h3><p>Click a word in a subtitle to see its translation and dictionary definitions, without leaving the video. Copy the word or open its full Wiktionary page.</p></div>
+          <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></svg></div><h3>Move by sentence, not by seconds</h3><p><kbd>A</kbd> goes to the previous subtitle, <kbd>S</kbd> repeats the current one and <kbd>D</kbd> goes to the next. <kbd>Q</kbd> pauses after every line so you can read it.</p></div>
+          <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg></div><h3>The whole transcript, right away</h3><p>Text subtitles inside MKV files appear as a scrolling transcript next to the video, all of them, as soon as the file opens. This works for files on your disk and for files streamed over HTTP.</p></div>
+          <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></div><h3>Translation line by line</h3><p>Press <kbd>T</kbd> to show each line in your language. Google Translate and MyMemory work without an account; DeepL, Gemini or any OpenAI-compatible API work with your own key.</p></div>
+          <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg></div><h3>Your own subtitle files</h3><p>Drop an <code>.srt</code>, <code>.vtt</code> or <code>.ass</code> file on the window to use it. If subtitles are early or late, <kbd>Z</kbd> and <kbd>X</kbd> shift them by 0.1 seconds.</p></div>
+          <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg></div><h3>Three layouts</h3><p><em>Clean</em> shows the video and subtitle, <em>Study</em> adds the transcript, and <em>Cinema</em> puts the video edge to edge with subtitles on the picture. <kbd>L</kbd> switches between them.</p></div>
+          <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg></div><h3>A real player underneath</h3><p>mpv plays almost any format, with hardware decoding. The keyboard works like mpv's: <kbd>Space</kbd>, arrows, <kbd>[</kbd> <kbd>]</kbd> for speed, <kbd>,</kbd> <kbd>.</kbd> for single frames, <kbd>F</kbd> for fullscreen.</p></div>
+          <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" x2="12.01" y1="20" y2="20"/></svg></div><h3>Play from a link</h3><p>Paste an <code>http://</code> or <code>https://</code> link on the home screen to play a video from a home server, NAS, Jellyfin or Plex.</p></div>
+          <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></div><h3>No accounts, no tracking</h3><p>LangPlayer has no accounts, analytics or telemetry. It only goes online when you ask: to play a link, translate a line, or look up a word.</p></div>
+        </div>
+
+        <div class="feature-row">
+          <div class="feature-text">
+            <p class="eyebrow">Look up words</p>
+            <h2>Understand a word in one click</h2>
+            <p class="lead">Click a word in the subtitle, the transcript or the on-screen subtitles. The video pauses and a card shows:</p>
+            <ul>
+              <li>the translation into your own language;</li>
+              <li>dictionary definitions in the language you are learning;</li>
+              <li>buttons to copy the word and open its Wiktionary page.</li>
+            </ul>
+            <p>Press <kbd>Space</kbd> to close the card and keep watching.</p>
+          </div>
+          <figure class="shot">
+            <img src="assets/img/dictionary.png" width="1440" height="900" loading="lazy" alt="Dictionary card for the Spanish word pescador, showing the translation fisherman and adjective and noun definitions">
+            <figcaption>The dictionary card for “pescador”.</figcaption>
+          </figure>
+        </div>
+
+        <div class="feature-row reverse">
+          <div class="feature-text">
+            <p class="eyebrow">Layouts</p>
+            <h2>Study mode or cinema mode</h2>
+            <p class="lead">Use <em>Study</em> when you want the transcript beside the video and translations under each line. Switch to <em>Cinema</em> when you just want to enjoy the film, with the subtitle and its translation drawn on the picture. Fullscreen always uses Cinema.</p>
+            <p><a href="guide.html#screen">See how the screen works →</a></p>
+          </div>
+          <figure class="shot">
+            <img src="assets/img/cinema.png" width="1440" height="900" loading="lazy" alt="LangPlayer Cinema layout with the Spanish subtitle and its English translation over the video">
+            <figcaption>Cinema layout with the subtitle and its translation over the video.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Quick start</p>
+          <h2>Start in four steps</h2>
+        </div>
+        <div class="grid grid-4">
+          <div class="card"><span class="step-num">Step 1</span><h3>Open a video</h3><p>Drag it onto the window, press <kbd>Ctrl</kbd>+<kbd>O</kbd>, or paste a link on the home screen.</p></div>
+          <div class="card"><span class="step-num">Step 2</span><h3>Choose your languages</h3><p>At the top, pick the language you are learning (<strong>Study</strong>) and your own (<strong>Native</strong>).</p></div>
+          <div class="card"><span class="step-num">Step 3</span><h3>Pick the subtitles</h3><p>Press <kbd>J</kbd> until the subtitles in the language you are learning show up.</p></div>
+          <div class="card"><span class="step-num">Step 4</span><h3>Click and learn</h3><p>Click any word you don't know. Press <kbd>T</kbd> for the translation of the whole line.</p></div>
+        </div>
+        <figure class="shot" style="margin-top:28px;max-width:860px">
+          <img src="assets/img/home.png" width="1440" height="900" loading="lazy" alt="LangPlayer home screen with a box to paste a link or a button to open a file">
+          <figcaption>The home screen: paste a link, open a file, or drop a video on the window.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Download</p>
+          <h2>Download LangPlayer <span class="badge" data-version hidden></span></h2>
+          <p>Free builds for Linux, Windows and macOS. Nothing else to install.</p>
+        </div>
+        <p class="dl-status" id="dl-status" role="status">Downloads come from the <a href="https://github.com/profile-palash/LangPlayer/releases" target="_blank" rel="noopener">LangPlayer releases on GitHub</a>.</p>
+        <div class="grid grid-3">
+          <div class="card dl-card" data-platform-card="linux">
+            <span class="tag" hidden>Your system</span>
+            <div class="dl-meta"><h3>Linux</h3><span class="os-note">x86_64</span></div>
+            <p>AppImage. Make it executable and run it; no installation needed.</p>
+            <div class="dl-actions">
+              <a class="btn btn-primary btn-block" data-download="linux" href="https://github.com/profile-palash/LangPlayer/releases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> <span data-dl-label data-direct-label="Download AppImage">Get the AppImage</span></a>
+              <span class="dl-file" data-file="linux">LangPlayer-&lt;version&gt;-x86_64.AppImage</span>
+            </div>
+          </div>
+          <div class="card dl-card" data-platform-card="windows">
+            <span class="tag" hidden>Your system</span>
+            <div class="dl-meta"><h3>Windows</h3><span class="os-note">Windows 10 / 11 · 64-bit</span></div>
+            <p>Portable zip. Unzip it and run <code>langplayer.exe</code>. If an installer is published, it appears here too.</p>
+            <div class="dl-actions">
+              <a class="btn btn-primary btn-block" data-download="windows-zip" href="https://github.com/profile-palash/LangPlayer/releases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> <span data-dl-label data-direct-label="Download portable zip">Get the Windows zip</span></a>
+              <a class="btn btn-secondary btn-block" data-download="windows" href="https://github.com/profile-palash/LangPlayer/releases" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> <span data-dl-label data-direct-label="Download installer">Get the installer</span></a>
+              <span class="dl-file" data-file="windows-zip">LangPlayer-&lt;version&gt;-windows-x64.zip</span>
+            </div>
+          </div>
+          <div class="card dl-card" data-platform-card="macos">
+            <span class="tag" hidden>Your system</span>
+            <div class="dl-meta"><h3>macOS</h3><span class="os-note">macOS 12+ · Apple silicon &amp; Intel</span></div>
+            <p>Universal disk image for Apple silicon and Intel Macs. Open it and drag LangPlayer to Applications.</p>
+            <div class="dl-actions">
+              <a class="btn btn-primary btn-block" data-download="macos" href="https://github.com/profile-palash/LangPlayer/releases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> <span data-dl-label data-direct-label="Download .dmg">Get the macOS .dmg</span></a>
+              <span class="dl-file" data-file="macos">LangPlayer-&lt;version&gt;-macos-universal.dmg</span>
+            </div>
+          </div>
+        </div>
+        <p style="margin-top:18px"><a id="release-notes-link" href="https://github.com/profile-palash/LangPlayer/releases" target="_blank" rel="noopener">All releases and release notes on GitHub →</a></p>
+
+        <div class="install-notes">
+          <h3>Installing</h3>
+          <details><summary>Linux</summary><div>Download the AppImage, then run <code>chmod +x LangPlayer-*-x86_64.AppImage</code> and start it with <code>./LangPlayer-*-x86_64.AppImage</code>. You can also make it executable from your file manager's properties. On Wayland desktops the AppImage runs through XWayland.</div></details>
+          <details><summary>Windows</summary><div>Unzip the download into a folder of your choice and run <code>langplayer.exe</code>. Windows may warn about an app from an unknown publisher because the build is not code-signed yet; choose <em>More info</em> → <em>Run anyway</em> if you trust the download.</div></details>
+          <details><summary>macOS</summary><div>Open the <code>.dmg</code> and drag LangPlayer to Applications. The app is not notarised yet, so the first time, right-click (or Control-click) LangPlayer and choose <strong>Open</strong>, then confirm.</div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="docs">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Documentation</p>
+          <h2>Learn how to use LangPlayer</h2>
+          <p>Short guides written for people using the app, from opening your first video to fixing subtitles.</p>
+        </div>
+        <div class="grid grid-3">
+          <a class="card" href="guide.html"><h3>User guide</h3><p>Opening videos, the screen and layouts, subtitles, looking up words, translation services and settings.</p></a>
+          <a class="card" href="guide.html#shortcuts"><h3>Keyboard shortcuts</h3><p>Every key for playback, studying and the app. Press <kbd>?</kbd> in the app to see the list too.</p></a>
+          <a class="card" href="troubleshooting.html"><h3>Troubleshooting</h3><p>Black video, missing subtitles, subtitles out of sync, streaming problems and translation errors.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="feedback">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Feedback</p>
+          <h2>Found a bug or have an idea?</h2>
+          <p>Tell us what went wrong or what you would like LangPlayer to do next.</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="card"><h3>Report a bug or request a feature</h3><p>Send a report with your system and what happened. It goes straight to the developer.</p><p><a class="btn btn-primary" href="feedback.html">Open the report form</a></p></div>
+          <div class="card"><h3>Support development</h3><p>LangPlayer is free. If it helps you learn, a coffee helps keep it going.</p><p><a class="btn btn-coffee" data-coffee href="https://buymeacoffee.com/palash.hossain" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg> Buy me a coffee</a></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sponsors">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Sponsors</p>
+          <h2>Sponsors</h2>
+          <p>Companies that support LangPlayer appear here.</p>
+        </div>
+        <div class="sponsor-grid" id="sponsors-list"></div>
+        <div class="sponsor-empty" id="sponsors-empty" hidden>
+          <p>No sponsors yet. Your company could be the first one shown here.</p>
+          <a class="btn btn-outline" href="sponsor.html">Become a sponsor</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/img/langplayer.svg" alt="" width="28" height="28"><span><span class="lp">Lang</span><span class="rest">Player</span></span></a>
+        <p style="margin:.6em 0 0">Desktop video player for learning languages from films and series.<br>Free software under the GNU GPL v3.0 or later. Built on <a href="https://mpv.io" target="_blank" rel="noopener">mpv</a> and Qt.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#download">Download</a>
+        <a href="guide.html">User guide</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+        <a href="feedback.html">Report / Request</a>
+        <a href="sponsor.html">Sponsor</a>
+        <a href="https://github.com/profile-palash/LangPlayer/releases" target="_blank" rel="noopener">Releases</a>
+        <a data-coffee href="https://buymeacoffee.com/palash.hossain" target="_blank" rel="noopener">Buy me a coffee</a>
+      </nav>
+    </div>
+    <div class="container" style="margin-top:18px;font-size:.82rem">© <span data-year>2026</span> LangPlayer · Md Palash Hossain</div>
+  </footer>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/downloads.js"></script>
+</body>
+</html>
