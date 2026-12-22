@@ -1,0 +1,44 @@
+name: Mirror desktop release
+
+# Keeps this repo's releases (which the website download buttons point at)
+# in sync with the desktop app repo's latest release. Runs on a schedule and
+# on demand; no secrets needed: this repo's token can write its own releases
+# and the desktop repo's releases are public.
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mirror latest desktop release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_REPO: profile-palash/langplayer-desktop
+          TARGET_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="$(gh api "repos/$SOURCE_REPO/releases/latest" --jq .tag_name)"
+          echo "Latest desktop release: $tag"
+          if gh release view "$tag" --repo "$TARGET_REPO" >/dev/null 2>&1; then
+            echo "$tag already mirrored; refreshing assets."
+            mkdir -p dist
+            gh release download "$tag" --repo "$SOURCE_REPO" --dir dist --clobber
+            gh release upload "$tag" dist/* --repo "$TARGET_REPO" --clobber
+            gh release edit "$tag" --repo "$TARGET_REPO" --draft=false --latest
+          else
+            mkdir -p dist
+            gh release download "$tag" --repo "$SOURCE_REPO" --dir dist
+            notes="$(gh api "repos/$SOURCE_REPO/releases/tags/$tag" --jq .body)"
+            gh release create "$tag" dist/* \
+              --repo "$TARGET_REPO" \
+              --title "$tag" \
+              --notes "$notes" \
+              --latest
+          fi
+          ls -lh dist
