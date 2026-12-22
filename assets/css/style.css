@@ -70,8 +70,16 @@ kbd {
   background: rgba(9, 15, 18, .92); backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--outline-variant);
 }
+/* The top bar spans the full window width so the version label fits beside the brand without squeezing the links. */
+.site-header > .container { max-width: none; padding: 0 32px; }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+.nav > .badge { flex-shrink: 0; }
+/* Keep the version label beside the brand; the links stay centred and the buttons stay right. */
+.nav > .badge { margin-right: auto; }
+.nav-actions { margin-left: auto; }
+.nav-actions .btn { white-space: nowrap; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--on); font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; }
+.brand { flex-shrink: 0; white-space: nowrap; }
 .brand:hover { text-decoration: none; }
 .brand img { width: 32px; height: 32px; border-radius: 7px; }
 .brand .lp { color: var(--primary); }
@@ -81,7 +89,9 @@ kbd {
   background: var(--surface-high); color: var(--on-variant); font-family: var(--font-mono); font-size: .78rem;
 }
 .nav-links { display: flex; align-items: center; gap: 22px; }
+.nav-links { flex-shrink: 0; }
 .nav-links a { color: var(--on-variant); font-weight: 500; font-size: .95rem; }
+.nav-links a { white-space: nowrap; }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--on); text-decoration: none; }
 .nav-actions { display: flex; align-items: center; gap: 10px; }
 .menu-toggle { display: none; background: none; border: 1px solid var(--outline-variant); color: var(--on); border-radius: var(--radius); padding: 6px 10px; cursor: pointer; font-size: 1.1rem; }
@@ -238,6 +248,15 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); outlin
   .toc { position: static; }
   .toc ol { display: flex; flex-wrap: wrap; border-left: 0; gap: 2px 4px; }
 }
+/* Below this width the full desktop bar no longer fits on one line, so use the menu button. */
+@media (max-width: 1240px) {
+  .menu-toggle { display: inline-flex; }
+  .nav-links { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--bg-lowest); border-bottom: 1px solid var(--outline-variant); padding: 8px 24px 16px; }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 10px 0; border-bottom: 1px solid var(--surface-high); }
+  .nav .btn-coffee { display: none; }
+}
 @media (max-width: 760px) {
   .menu-toggle { display: inline-flex; }
   .nav-links { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
@@ -247,7 +266,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); outlin
   .nav .btn-coffee { display: none; }
 }
 @media (max-width: 600px) {
-  .container { padding: 0 16px; }
+  .container, .site-header > .container { padding: 0 16px; }
   .grid-2, .grid-3, .grid-4, .field-row { grid-template-columns: 1fr; }
   .hero { padding: 40px 0; }
   .section { padding: 40px 0; }
