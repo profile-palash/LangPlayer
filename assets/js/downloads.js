@@ -1,10 +1,12 @@
 /*
  * Download buttons.
  *
- * Asks the public GitHub API for the releases of profile-palash/LangPlayer
- * and points each platform button at the matching file of the latest release.
- * If there is no release yet (or the API cannot be reached), every button keeps
- * its default link to the releases page, so the page always works.
+ * Reads assets/data/latest-release.json, which the desktop release workflow
+ * updates whenever a new release is mirrored to profile-palash/LangPlayer, and
+ * points each platform button at the matching file of the latest release.
+ * If that file is missing it asks the public GitHub API instead.
+ * If neither is available, every button keeps its default link to the releases
+ * page, so the page always works.
  */
 (function () {
   "use strict";
@@ -53,30 +55,44 @@
     if (status) status.textContent = msg;
   }
 
-  // Asks the public GitHub API for the releases of this repository.
-  // The list endpoint returns 200 with an empty list when there are no releases
-  // yet (unlike /releases/latest, which answers 404), so the page loads without
-  // errors. Works on GitHub Pages with no build or workflow.
-  fetch("https://api.github.com/repos/" + repo + "/releases?per_page=10", {
-    headers: { Accept: "application/vnd.github+json" }
-  })
-    .then(function (r) {
-      if (!r.ok) return null;
-      return r.json();
-    })
-    .then(function (list) {
-      var releases = Array.isArray(list) ? list.filter(function (x) { return x && !x.draft; }) : [];
-      var latest = releases.filter(function (x) { return !x.prerelease; })[0] || releases[0] || null;
-      var data = latest ? {
-        release: {
-          tag: latest.tag_name,
-          published_at: latest.published_at,
-          html_url: latest.html_url,
-          assets: (latest.assets || []).map(function (a) { return { name: a.name, size: a.size, url: a.browser_download_url }; })
-        }
-      } : null;
+  // Where the latest-release data comes from.
+  // 1. assets/data/latest-release.json in this site. The desktop release workflow
+  //    updates it in this repository whenever it mirrors a new release to
+  //    profile-palash/LangPlayer, so it always names the latest release and does
+  //    not depend on the GitHub API.
+  // 2. The public GitHub API, used only if that file is missing. The API allows
+  //    60 unauthenticated requests per hour per address; when that runs out it
+  //    answers 403 and the buttons would otherwise keep their fallback link to
+  //    the releases page.
+  function fromApiList(list) {
+    var releases = Array.isArray(list) ? list.filter(function (x) { return x && !x.draft; }) : [];
+    var latest = releases.filter(function (x) { return !x.prerelease; })[0] || releases[0] || null;
+    if (!latest) return null;
+    return {
+      tag: latest.tag_name,
+      published_at: latest.published_at,
+      html_url: latest.html_url,
+      assets: (latest.assets || []).map(function (a) { return { name: a.name, size: a.size, url: a.browser_download_url }; })
+    };
+  }
 
-      var rel = data && data.release;
+  function getJson(url, headers) {
+    return fetch(url, { headers: headers || {}, cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+
+  function loadRelease() {
+    return getJson("assets/data/latest-release.json").then(function (data) {
+      if (data && typeof data.tag === "string" && Array.isArray(data.assets)) return data;
+      return getJson("https://api.github.com/repos/" + repo + "/releases?per_page=10", {
+        Accept: "application/vnd.github+json"
+      }).then(fromApiList);
+    });
+  }
+
+  loadRelease()
+    .then(function (rel) {
       if (!rel || !Array.isArray(rel.assets)) {
         setFallback("Downloads are published on the GitHub releases page. If a file is not listed there yet, a new build is on its way.");
         return;

@@ -74,9 +74,12 @@ kbd {
 .site-header > .container { max-width: none; padding: 0 32px; }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
 .nav > .badge { flex-shrink: 0; }
-/* Keep the version label beside the brand; the links stay centred and the buttons stay right. */
+/* Keep the version label beside the brand, and the buttons on the right. */
 .nav > .badge { margin-right: auto; }
 .nav-actions { margin-left: auto; }
+/* The links from Features to Sponsor sit in the middle of the bar, whether or not the version label is shown. */
+.site-header .nav { position: relative; }
+.site-header .nav-links { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 .nav-actions .btn { white-space: nowrap; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--on); font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; }
 .brand { flex-shrink: 0; white-space: nowrap; }
@@ -251,7 +254,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); outlin
 /* Below this width the full desktop bar no longer fits on one line, so use the menu button. */
 @media (max-width: 1240px) {
   .menu-toggle { display: inline-flex; }
-  .nav-links { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
+  .nav-links { display: none; position: absolute; top: 60px; left: 0; right: 0; transform: none; flex-direction: column; align-items: stretch; gap: 0;
     background: var(--bg-lowest); border-bottom: 1px solid var(--outline-variant); padding: 8px 24px 16px; }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 10px 0; border-bottom: 1px solid var(--surface-high); }
@@ -259,7 +262,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); outlin
 }
 @media (max-width: 760px) {
   .menu-toggle { display: inline-flex; }
-  .nav-links { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
+  .nav-links { display: none; position: absolute; top: 60px; left: 0; right: 0; transform: none; flex-direction: column; align-items: stretch; gap: 0;
     background: var(--bg-lowest); border-bottom: 1px solid var(--outline-variant); padding: 8px 24px 16px; }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 10px 0; border-bottom: 1px solid var(--surface-high); }
@@ -267,9 +270,28 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); outlin
 }
 @media (max-width: 600px) {
   .container, .site-header > .container { padding: 0 16px; }
+  /* The version label now shows on phones too; tighter spacing keeps the menu button on screen. */
+  .site-header .nav { gap: 8px; }
+  .site-header .brand { gap: 8px; font-size: 1.1rem; }
+  .site-header .nav-actions { gap: 6px; }
+  .site-header .nav-actions .btn { padding: 8px 12px; }
   .grid-2, .grid-3, .grid-4, .field-row { grid-template-columns: 1fr; }
   .hero { padding: 40px 0; }
   .section { padding: 40px 0; }
   form.lp-form, .support-band { padding: 18px; }
 }
+/* The opened menu on narrow screens spans the full width below the bar, not the centred desktop position. */
+@media (max-width: 1240px) {
+  .site-header .nav-links { top: 60px; left: 0; right: 0; transform: none; }
+}
+
+/* Narrow phones: slightly smaller side padding so the name, version label, Download button and menu button fit. */
+@media (max-width: 400px) {
+  .site-header > .container { padding: 0 10px; }
+}
+/* Below this the name no longer fits beside the version label and buttons, so only the logo is shown. */
+@media (max-width: 389px) {
+  .site-header .brand span { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
