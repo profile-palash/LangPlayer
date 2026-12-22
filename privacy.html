@@ -65,7 +65,7 @@
       <article class="doc-content">
         <p class="eyebrow">Legal</p>
         <h1>Privacy Policy</h1>
-        <p><strong>Effective date:</strong> 21 December 2026</p>
+        <p><strong>Effective date:</strong> 23 December 2026</p>
         <p>This policy explains what information the LangPlayer website and the LangPlayer desktop app handle, where it goes, and how to ask about it. LangPlayer is made by Md Palash Hossain.</p>
 
         <h2 id="summary">In short</h2>
@@ -106,15 +106,15 @@
           <li><strong>Playing a link:</strong> opening an http(s) video link connects to the server that hosts it.</li>
           <li><strong>Translation:</strong> the subtitle text to translate is sent to the service you picked. Google Translate and MyMemory are the free channels; they need Google sign-in, and when you use MyMemory while signed in, your Google email address is sent with the request. DeepL, Google Gemini and OpenAI-compatible services use the API key you entered.</li>
           <li><strong>Context AI:</strong> when you ask for an explanation of a word, the word and the surrounding subtitle lines are sent to Gemini or your OpenAI-compatible service, using your API key.</li>
-          <li><strong>Dictionary and pronunciation:</strong> the word you look up is sent to Wiktionary or dictionaryapi.dev, and a pronunciation may be fetched from Wiktionary or Google Translate's speech service.</li>
+          <li><strong>Dictionary and pronunciation:</strong> the word you look up is sent to Wiktionary or dictionaryapi.dev. Pronunciation is spoken locally on your computer with Qt text-to-speech; no audio is fetched.</li>
           <li><strong>OpenSubtitles:</strong> when you search for subtitles, your search text and chosen language are sent to OpenSubtitles.com.</li>
           <li><strong>Speech models:</strong> when you download a speech-recognition model, it is downloaded from Hugging Face. Transcription itself runs on your computer.</li>
         </ul>
         <p>Each of these services handles what it receives under its own privacy policy.</p>
 
         <h2 id="app-google">The desktop app: Google sign-in and Drive backups</h2>
-        <p>Google sign-in is optional. It uses an OAuth client that you create in Google Cloud yourself; nothing is built into the app. When you sign in, the app asks Google for your email address and access to a hidden app folder in your Google Drive. It reads your email address from Google and keeps it, together with the sign-in token, in its settings on your computer.</p>
-        <p>Backups are off by default. If you turn on a schedule or choose "back up now", the app uploads an archive to that hidden folder in your own Google Drive. The archive contains your saved-words database, your settings and your Context AI prompt template. Because it contains your settings, it can include API keys and sign-in details stored there. Restoring a backup replaces the saved words, settings and prompt template on that computer.</p>
+        <p>Google sign-in is optional. Official builds include a built-in Google OAuth client, so sign-in works as it is. Some builds (for example the Flathub build, which is compiled publicly from source) do not include it; there, Google sign-in stays disabled until you add your own Google client in Settings → Backups, either by importing the client JSON from Google Cloud Console or by pasting your own client ID and secret. You can also use your own client in any build. Your own client details are stored only in the app's settings on your computer, in plain text, and are never included in backup exports. When you sign in, the app asks Google for your email address and access to a hidden app folder in your Google Drive. It reads your email address from Google and keeps it, together with the sign-in token, in its settings on your computer.</p>
+        <p>Backups are off by default. If you turn on a schedule or choose "back up now", the app uploads an archive to that hidden folder in your own Google Drive. The archive contains your saved-words database, your settings and your Context AI prompt template. Because it contains your settings, it can include API keys and sign-in details stored there (your own Google client secret is excluded). Restoring a backup replaces the saved words, settings and prompt template on that computer.</p>
 
         <h2 id="changes">Changes to this policy</h2>
         <p>I may update this policy when the website or the app changes. The updated version will be posted on this page with a new effective date.</p>
