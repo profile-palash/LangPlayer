@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Troubleshooting — LangPlayer</title>
-  <meta name="description" content="Fixes for common LangPlayer problems: black video, missing subtitles, subtitles out of sync, streaming and translation errors.">
+  <meta name="description" content="Simple fixes for common LangPlayer problems: black picture, missing subtitles, subtitles out of sync, slow video links and translation trouble.">
   <meta name="theme-color" content="#0E1417">
   <meta property="og:title" content="Troubleshooting — LangPlayer">
-  <meta property="og:description" content="Fixes for common LangPlayer problems: black video, missing subtitles, subtitles out of sync, streaming and translation errors.">
+  <meta property="og:description" content="Simple fixes for common LangPlayer problems: black picture, missing subtitles, subtitles out of sync, slow video links and translation trouble.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/img/langplayer.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/langplayer.png">
@@ -50,83 +50,102 @@
         </div>
         <strong>On this page</strong>
         <ol>
-          <li><a href="#black">Black video, but sound</a></li>
-          <li><a href="#no-window">Window doesn't open</a></li>
+          <li><a href="#black">Black picture, but sound</a></li>
+          <li><a href="#no-window">LangPlayer does not open</a></li>
           <li><a href="#no-subs">No subtitles</a></li>
-          <li><a href="#image-subs">Words can't be clicked</a></li>
-          <li><a href="#transcript">Transcript fills in slowly</a></li>
+          <li><a href="#image-subs">Words cannot be clicked</a></li>
+          <li><a href="#transcript">Dialogue appears slowly</a></li>
           <li><a href="#sync">Subtitles early or late</a></li>
           <li><a href="#encoding">Strange characters</a></li>
-          <li><a href="#streaming">Streaming stutters</a></li>
-          <li><a href="#translation">Translation stuck or error</a></li>
-          <li><a href="#keys">Shortcuts don't work</a></li>
-          <li><a href="#reset">Reset settings</a></li>
+          <li><a href="#streaming">Video link stutters</a></li>
+          <li><a href="#translation">Translation is stuck</a></li>
+          <li><a href="#pronunciation">No pronunciation sound</a></li>
+          <li><a href="#backup">Backup does not appear</a></li>
+          <li><a href="#keys">Shortcuts do not work</a></li>
+          <li><a href="#reset">Start fresh</a></li>
         </ol>
       </aside>
       <article class="doc-content">
-        <p class="eyebrow">Documentation</p>
+        <p class="eyebrow">Help</p>
         <h1>Troubleshooting</h1>
-        <p class="lead">If something here doesn't help, <a href="feedback.html">send a bug report</a>. If you can, include the log: start LangPlayer with <code>LANGPLAYER_MPV_LOG=1 langplayer</code> from a terminal (on Windows, run <code>set LANGPLAYER_MPV_LOG=1</code> first in a Command Prompt, then <code>langplayer.exe</code>).</p>
+        <p class="lead">Simple fixes for the problems people meet most. First, make sure you have the <a href="index.html#download">latest LangPlayer</a> — many problems are already fixed there. Still stuck? <a href="feedback.html">Tell us what happened</a>.</p>
 
-        <h2 id="black">The video is black, but there is sound</h2>
-        <p>The video is drawn through OpenGL.</p>
+        <h2 id="black">The picture is black, but there is sound</h2>
         <ul>
-          <li><strong>Switch hardware decoding off</strong> in Settings. If that fixes it, the GPU driver's video decoder doesn't cooperate with mpv; <em>Automatic (safe)</em> usually avoids this, <em>Automatic (any)</em> doesn't.</li>
-          <li><strong>Linux:</strong> make sure Mesa or your GPU vendor's OpenGL driver is installed. If you set <code>QT_XCB_GL_INTEGRATION</code> yourself, unset it: LangPlayer needs <code>xcb_egl</code> on X11.</li>
-          <li><strong>Linux in a VM or over remote desktop:</strong> try <code>LIBGL_ALWAYS_SOFTWARE=1 ./LangPlayer-*-x86_64.AppImage</code>.</li>
-          <li><strong>Windows:</strong> update the graphics driver. Remote Desktop sessions often lack OpenGL; use the computer directly.</li>
+          <li>Try another film. If only one film is black, the film itself is the problem.</li>
+          <li>Close LangPlayer and open it again, then try the film once more.</li>
+          <li>In <strong>Settings</strong>, find the picture choice (hardware decoding) and try <strong>Off</strong>. If the picture appears, leave it off for this computer.</li>
+          <li>Make sure your computer's display software is up to date, especially on Windows.</li>
+          <li>If you are watching through a remote-desktop window, try sitting at the computer itself; remote screens sometimes cannot show the film picture.</li>
         </ul>
 
-        <h2 id="no-window">The window doesn't open, or closes at once</h2>
-        <p>Run LangPlayer from a terminal to see the error.</p>
+        <h2 id="no-window">LangPlayer does not open, or closes at once</h2>
         <ul>
-          <li><code>Could not initialize GLX</code> or <code>Failed to create OpenGL context</code>: see the previous section.</li>
-          <li>Errors about missing Qt modules such as <code>QtQuick.Controls</code>: these normally only happen when LangPlayer was installed from a distribution package rather than the AppImage, which bundles Qt. Try the <a href="index.html#download">AppImage</a>.</li>
-          <li><code>libmpv.so.2: cannot open shared object file</code>: this also normally only happens with a distribution package. The AppImage includes mpv's library.</li>
+          <li>Download LangPlayer again from this website and install the fresh copy. On Windows, use the installer; on a Mac, drag the app to Applications again.</li>
+          <li>Check your computer is new enough: Windows 10 or 11, macOS 14.4 or later, or a current Linux.</li>
+          <li>Restart your computer and try once more.</li>
+          <li>Still closing? <a href="feedback.html">Send a report</a> with your system, the LangPlayer version, and exactly what you see. A photo of any message helps a lot.</li>
         </ul>
 
         <h2 id="no-subs">There are no subtitles</h2>
         <ul>
-          <li>Press <kbd>J</kbd> to cycle through the tracks, or open the subtitle menu on the controls to see what the file has.</li>
-          <li>The status row under the video says what the file contains. <em>No subtitles in this file</em> means there are none: drop an <code>.srt</code> file on the window.</li>
-          <li>Press <kbd>V</kbd> if you hid them.</li>
+          <li>Press <kbd>J</kbd> a few times to move through the subtitle choices, or open the subtitle menu on the film controls.</li>
+          <li>Press <kbd>V</kbd> in case subtitles are hidden.</li>
+          <li>Check that <strong>Study</strong> at the top is the language you are learning.</li>
+          <li>If the film simply has none, add a subtitle file, search for subtitles from inside LangPlayer, or let LangPlayer create them. See <a href="guide.html#subtitles">Subtitles in the user guide</a>.</li>
         </ul>
 
-        <h2 id="image-subs">Subtitles show up, but words can't be clicked and there is no transcript</h2>
-        <p>The track holds <strong>images</strong> (Blu-ray PGS or DVD VobSub), which mpv draws on the video. They can't be read as text. The status row says <em>image subtitles, drawn by mpv</em>. Look for a text track, or an <code>.srt</code> file for the same release.</p>
+        <h2 id="image-subs">Subtitles show, but words cannot be clicked</h2>
+        <p>Some films carry subtitles as <strong>pictures</strong> rather than readable text. You can watch with them, but LangPlayer cannot click their words or list the dialogue.</p>
+        <p>Try another subtitle choice with <kbd>J</kbd>. If none is readable text, add a subtitle file for the same film, or search for one from inside LangPlayer.</p>
 
-        <h2 id="transcript">The transcript only fills in as I watch</h2>
-        <p>LangPlayer shows the whole transcript at once for <strong>MKV files with text subtitles</strong> that have an index (almost all do). For other containers (MP4, WebM, AVI), subtitles are collected as they play.</p>
-        <p>For MKV files, check that <strong>Stream engine</strong> and <strong>Full transcript</strong> are on in Settings. The status row shows <em>full transcript</em> when the scan has finished. If it says <em>transcript fills in as the video buffers</em>, the file has no index (Cues) for its subtitles; remuxing it with <code>mkvmerge -o fixed.mkv original.mkv</code> adds one.</p>
+        <h2 id="transcript">The dialogue list fills in slowly</h2>
+        <p>This is normal for some films: lines appear as you watch, and everything you can see can still be clicked and translated. Other films show every line right away. If studying the whole scene matters, a subtitle file for the film usually gives you every line from the start.</p>
 
         <h2 id="sync">Subtitles are early or late</h2>
-        <p><kbd>X</kbd> delays subtitles by 0.1 s, <kbd>Z</kbd> brings them 0.1 s earlier. Settings shows the total and has a reset button. For a file that is off by a lot, a subtitle editor such as Subtitle Edit or Aegisub can shift it permanently.</p>
+        <p>Press <kbd>X</kbd> to move subtitles later and <kbd>Z</kbd> to move them earlier. Each press moves them a little, so tap until the words match the voices. Settings shows how far you moved them and can reset the timing.</p>
+        <p>If the gap keeps growing during the film, those subtitles were probably made for a different version of the film. A subtitle file that matches your version will fit better.</p>
 
-        <h2 id="encoding">Words in the subtitles look wrong (Ã©, â€™, boxes)</h2>
-        <p>An external file in an unusual encoding. LangPlayer reads UTF-8, UTF-16 and your system's legacy encoding. Re-save the file as UTF-8 in a text editor.</p>
+        <h2 id="encoding">Subtitle words look wrong (Ã©, â€™, boxes)</h2>
+        <p>That subtitle file was saved in an unusual way. The easiest fix is a different subtitle file for the same film, or searching for subtitles from inside LangPlayer.</p>
 
-        <h2 id="streaming">Streaming over HTTP stutters or stops</h2>
+        <h2 id="streaming">A video link stutters or stops</h2>
         <ul>
-          <li>Raise <strong>Read-ahead cache</strong> in Settings, for example to 256 MiB.</li>
-          <li>The server must support HTTP <code>Range</code> requests to seek. Most do (Apache, nginx, Caddy, Jellyfin, Plex, <code>python -m http.server</code>). Without them, the video plays from the start and can't seek.</li>
-          <li>If the error says <em>The server ignored a Range request</em>, the server or a proxy in between strips range support.</li>
-          <li>For servers that need special headers or cookies, turn <strong>Stream engine</strong> off; mpv then reads the link itself.</li>
+          <li>Pause for a minute and let more of the film load, then press play.</li>
+          <li>Check your internet connection, and try moving closer to your Wi-Fi if you can.</li>
+          <li>Some links do not allow jumping ahead. If moving through the film does not work, watching from the start, or downloading the film to your computer first, usually helps.</li>
+          <li>If the same link works in another player but not in LangPlayer, <a href="feedback.html">tell us</a> what kind of link it is (please do not send private links or passwords).</li>
         </ul>
 
-        <h2 id="translation">Translation says <em>Translating…</em> forever, or shows an error</h2>
+        <h2 id="translation">Translation is stuck or shows an error</h2>
         <ul>
-          <li>The free Google endpoint sometimes rate-limits. Switch to MyMemory, or use an API key with DeepL, Gemini or an OpenAI-compatible service.</li>
-          <li>With an API key, the error message from the service is shown in place of the translation. <em>401</em> or <em>403</em> means the key is wrong or lacks access.</li>
-          <li>Check that <strong>Study</strong> is the language of the subtitles: translating “from Spanish” text that is actually English gives odd results.</li>
+          <li>Check your internet connection, wait a moment, and try the line again. Free translation can be busy at times.</li>
+          <li>Check that <strong>Study</strong> is really the language of the subtitles and <strong>Native</strong> is yours. Translating from the wrong language gives strange results.</li>
+          <li>Try another translation choice in <strong>Settings → Translation</strong>.</li>
+          <li>If you added your own key for a translation service, paste it again carefully and make sure there are no extra spaces.</li>
         </ul>
 
-        <h2 id="keys">Keyboard shortcuts don't work</h2>
-        <p>Shortcuts are off while a text box has the keyboard focus (the link box on the home screen, the settings). Click the video, then try again.</p>
+        <h2 id="pronunciation">I cannot hear a word pronounced</h2>
+        <ul>
+          <li>Check your computer volume and that sound is going to the speakers or headphones you expect.</li>
+          <li>Try the speaker button on another word, and in another language if you can. Some computers have no voice installed for some languages; adding that language's voice in your computer's sound or language settings usually fixes it.</li>
+        </ul>
 
-        <h2 id="reset">Settings got into a bad state</h2>
-        <p>Delete the settings file (see <a href="guide.html#files">where LangPlayer keeps its files</a>) and start again.</p>
+        <h2 id="backup">My backup does not appear on another computer</h2>
+        <ul>
+          <li>Make sure you signed in with the <strong>same Google account</strong> on both computers.</li>
+          <li>Open <strong>Settings → Backups</strong> and refresh the list, then read any message LangPlayer shows.</li>
+          <li><strong>Do not make a new backup yet</strong> if your word list on this computer is empty and you are looking for an older backup — first make sure the older one is really not there, so you do not replace it.</li>
+          <li>An exported vocabulary file is a simple alternative: export on one computer, import on the other.</li>
+        </ul>
 
-        <div class="callout">Still stuck? <a href="feedback.html">Report the problem</a> and include your system, the LangPlayer version and the video or subtitle format.</div>
+        <h2 id="keys">Keyboard shortcuts do not work</h2>
+        <p>Shortcuts pause while you are typing in a box. Click on the film first, then try again. The study keys to remember are <kbd>A</kbd>, <kbd>S</kbd>, <kbd>D</kbd>, <kbd>Q</kbd> and <kbd>T</kbd>.</p>
+
+        <h2 id="reset">I want to start fresh</h2>
+        <p>First, export your saved words from <strong>Settings → Backups</strong> so you do not lose them. Then close LangPlayer and remove its saved settings as described in the <a href="privacy.html#app-local">Privacy Policy</a>. When you open LangPlayer again, it will feel like the first day, and you can import your words back.</p>
+
+        <div class="callout">Still stuck? <a href="feedback.html">Report the problem</a> and tell us your system, the LangPlayer version, and what you were watching and doing when it happened.</div>
       </article>
     </div>
   </main>
@@ -134,7 +153,7 @@
     <div class="container footer-grid">
       <div>
         <a class="brand" href="index.html"><img src="assets/img/langplayer.svg" alt="" width="28" height="28"><span><span class="lp">Lang</span><span class="rest">Player</span></span></a>
-        <p style="margin:.6em 0 0">Desktop video player for learning languages from films and series.<br>Free software under the GNU GPL v3.0 or later. Built on <a href="https://mpv.io" target="_blank" rel="noopener">mpv</a> and Qt.</p>
+        <p style="margin:.6em 0 0">Watch films and series, understand every line, and learn new words as you go.<br>Free to download and use.</p>
       </div>
       <nav class="footer-links" aria-label="Footer">
         <a href="index.html#features">Features</a>

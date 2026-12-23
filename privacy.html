@@ -70,9 +70,9 @@
 
         <h2 id="summary">In short</h2>
         <ul>
-          <li>The website has no accounts, no analytics and no tracking scripts, and it doesn't set cookies of its own.</li>
+          <li>The website has no accounts, no visitor tracking, and it doesn't set cookies of its own.</li>
           <li>The only information you give the website is what you type into the feedback or sponsor form.</li>
-          <li>The desktop app has no analytics or telemetry. It keeps your settings and saved words on your computer, and only goes online for features you use, such as playing a link, translating, looking up words, downloading subtitles or models, or backing up to your own Google Drive.</li>
+          <li>The desktop app does not track how you use it. It keeps your settings and saved words on your computer, and only goes online for features you use, such as playing a link, translating, looking up words, downloading subtitles or a helper for creating subtitles, or backing up to your own Google Drive.</li>
         </ul>
 
         <h2 id="hosting">Hosting and loading the website</h2>
@@ -80,41 +80,41 @@
         <p>The pages load their fonts from Google Fonts, so your browser contacts Google's font servers when a page loads. Google handles that request under its own privacy policy.</p>
 
         <h2 id="downloads">Downloads</h2>
-        <p>On the homepage, your browser asks GitHub's public API for the list of LangPlayer releases, so the download buttons can point to the latest files. When you click a download, the file comes from the LangPlayer releases on GitHub. GitHub receives these requests under its own privacy statement.</p>
+        <p>On the homepage, your browser asks GitHub for the list of LangPlayer versions, so the download buttons can point to the latest files. When you click a download, the file comes from the LangPlayer releases on GitHub. GitHub receives these requests under its own privacy statement.</p>
 
         <h2 id="forms">Feedback and sponsor forms</h2>
         <p>The <a href="feedback.html">bug report / feature request form</a> sends what you enter: the type of message, your system, the LangPlayer version, the summary, the details, and your name and email if you choose to give them. The <a href="sponsor.html">sponsor form</a> sends the company name, company website, your name, your work email, what you are interested in, and your message. Both messages also include the address of the page the form was sent from.</p>
-        <p>The form sends this from your browser to Telegram, through the Telegram bot @langplayer_bot, which delivers it to my private chat with the bot. Telegram handles the message under its own privacy policy. I use these messages to answer you, fix bugs, plan features and discuss sponsorship. Please don't send passwords, API keys or other secrets through the forms.</p>
+        <p>The form sends this from your browser to Telegram, through the Telegram bot @langplayer_bot, which delivers it to my private chat with the bot. Telegram handles the message under its own privacy policy. I use these messages to answer you, fix bugs, plan features and discuss sponsorship. Please don't send passwords or other secrets through the forms.</p>
         <p>If Telegram can't be reached or refuses the message, the form tells you the message was <strong>not</strong> sent and offers a link that opens a GitHub issue with your text already filled in. Nothing is posted unless you submit that issue yourself. A GitHub issue is public and needs a GitHub account, so leave out anything you don't want to be public, such as your email address. You can also open a GitHub issue directly at any time.</p>
 
         <h2 id="links">External links</h2>
-        <p>The website links to other sites, such as Buy Me a Coffee, GitHub, mpv and dictionary sources. If you follow a link or make a contribution on Buy Me a Coffee, that site's own terms and privacy policy apply. I don't receive your payment details from those sites through this website.</p>
+        <p>The website links to other sites, such as Buy Me a Coffee, GitHub and dictionary websites. If you follow a link or make a contribution on Buy Me a Coffee, that site's own terms and privacy policy apply. I don't receive your payment details from those sites through this website.</p>
 
         <h2 id="app-local">The desktop app: what stays on your computer</h2>
         <p>LangPlayer keeps the following on your computer:</p>
         <ul>
-          <li><strong>Settings</strong>, in the app's settings storage: Linux <code>~/.config/LangPlayer/LangPlayer.conf</code>, Windows registry <code>HKEY_CURRENT_USER\Software\LangPlayer\LangPlayer</code>, macOS <code>~/Library/Preferences/com.langplayer.LangPlayer.plist</code>. This includes your languages, layout and playback settings, the list of recently opened files, translation API keys you enter, and, if you use Google sign-in, your Google OAuth client details, your Google email address and the sign-in token. These are stored in plain text.</li>
-          <li><strong>Saved words</strong>, with the surrounding subtitle lines, definitions, and your learning progress, in a local database (<code>words.sqlite</code>) in the app's data folder.</li>
-          <li><strong>Cached translations</strong>, in <code>translations.json</code> in the same data folder.</li>
-          <li><strong>Speech-recognition models</strong> you download for generating subtitles, in the app's data folder.</li>
+          <li><strong>Settings</strong>, in the app's settings storage: Linux <code>~/.config/LangPlayer/LangPlayer.conf</code>, Windows registry <code>HKEY_CURRENT_USER\Software\LangPlayer\LangPlayer</code>, macOS <code>~/Library/Preferences/com.langplayer.LangPlayer.plist</code>. This includes your languages, layout and playback settings, the list of recently opened files, keys you enter for translation services, and, if you use Google sign-in, the Google sign-in details, your Google email address and the sign-in token. These are stored in plain text, readable by anyone who can open the file.</li>
+          <li><strong>Saved words</strong>, with the surrounding subtitle lines, definitions, and your learning progress, in a file called <code>words.sqlite</code> in the app's data folder.</li>
+          <li><strong>Remembered translations</strong>, in <code>translations.json</code> in the same data folder.</li>
+          <li><strong>Helpers you download</strong> so LangPlayer can create subtitles from the dialogue, in the app's data folder.</li>
         </ul>
-        <p>The app doesn't send usage statistics or crash reports anywhere. Logs are only printed to the terminal when you start the app with <code>LANGPLAYER_MPV_LOG=1</code>.</p>
+        <p>The app doesn't send usage statistics or crash reports anywhere. Any technical notes it makes stay on your computer unless you choose to send them yourself.</p>
 
         <h2 id="app-online">The desktop app: when it goes online</h2>
         <p>The app contacts outside services only for features you use:</p>
         <ul>
-          <li><strong>Playing a link:</strong> opening an http(s) video link connects to the server that hosts it.</li>
-          <li><strong>Translation:</strong> the subtitle text to translate is sent to the service you picked. Google Translate and MyMemory are the free channels; they need Google sign-in, and when you use MyMemory while signed in, your Google email address is sent with the request. DeepL, Google Gemini and OpenAI-compatible services use the API key you entered.</li>
-          <li><strong>Context AI:</strong> when you ask for an explanation of a word, the word and the surrounding subtitle lines are sent to Gemini or your OpenAI-compatible service, using your API key.</li>
-          <li><strong>Dictionary and pronunciation:</strong> the word you look up is sent to Wiktionary or dictionaryapi.dev. Pronunciation is spoken locally on your computer with Qt text-to-speech; no audio is fetched.</li>
+          <li><strong>Playing a link:</strong> opening a video link connects to the website or computer that hosts it.</li>
+          <li><strong>Translation:</strong> the subtitle text to translate is sent to the service you picked. Google Translate and MyMemory are the free channels; they need Google sign-in, and when you use MyMemory while signed in, your Google email address is sent with the request. Other translation choices you can pick use the personal key you entered for that service.</li>
+          <li><strong>Word explanations:</strong> when you ask LangPlayer to explain a word in context, the word and the surrounding subtitle lines are sent to the explanation service you chose, using your personal key for it.</li>
+          <li><strong>Dictionary and pronunciation:</strong> the word you look up is sent to an online dictionary (Wiktionary or dictionaryapi.dev). Pronunciation is spoken by your computer's own voice; no recording of the word is downloaded.</li>
           <li><strong>OpenSubtitles:</strong> when you search for subtitles, your search text and chosen language are sent to OpenSubtitles.com.</li>
-          <li><strong>Speech models:</strong> when you download a speech-recognition model, it is downloaded from Hugging Face. Transcription itself runs on your computer.</li>
+          <li><strong>Creating subtitles:</strong> when you download a helper for turning dialogue into subtitles, it comes from Hugging Face. Listening to your film and writing the subtitles happens on your computer.</li>
         </ul>
         <p>Each of these services handles what it receives under its own privacy policy.</p>
 
         <h2 id="app-google">The desktop app: Google sign-in and Drive backups</h2>
-        <p>Google sign-in is optional. Official builds include a built-in Google OAuth client, so sign-in works as it is. Some builds (for example the Flathub build, which is compiled publicly from source) do not include it; there, Google sign-in stays disabled until you add your own Google client in Settings → Backups, either by importing the client JSON from Google Cloud Console or by pasting your own client ID and secret. You can also use your own client in any build. Your own client details are stored only in the app's settings on your computer, in plain text, and are never included in backup exports. When you sign in, the app asks Google for your email address and access to a hidden app folder in your Google Drive. It reads your email address from Google and keeps it, together with the sign-in token, in its settings on your computer.</p>
-        <p>Backups are off by default. If you turn on a schedule or choose "back up now", the app uploads an archive to that hidden folder in your own Google Drive. The archive contains your saved-words database, your settings and your Context AI prompt template. Because it contains your settings, it can include API keys and sign-in details stored there (your own Google client secret is excluded). Restoring a backup replaces the saved words, settings and prompt template on that computer.</p>
+        <p>Google sign-in is optional. Downloads from this website include everything Google sign-in needs, so it works as it is. Some other versions (for example one from an app store) may not; there, Google sign-in stays off until you add your own Google sign-in details in Settings → Backups, either by importing the file Google gives you or by pasting the two codes from it. You can also use your own details in any version. They are stored only in the app's settings on your computer, in plain text, and are never included in backup exports. When you sign in, the app asks Google for your email address and access to a hidden app folder in your Google Drive. It reads your email address from Google and keeps it, together with the sign-in token, in its settings on your computer.</p>
+        <p>Backups are off by default. If you turn on a schedule or choose "back up now", the app uploads a backup file to that hidden folder in your own Google Drive. The backup contains your saved-words database, your settings and your Context AI prompt template. Because it contains your settings, it can include service keys and sign-in details stored there (your own Google sign-in secret code is excluded). Restoring a backup replaces the saved words, settings and prompt template on that computer.</p>
 
         <h2 id="changes">Changes to this policy</h2>
         <p>I may update this policy when the website or the app changes. The updated version will be posted on this page with a new effective date.</p>
@@ -130,7 +130,7 @@
     <div class="container footer-grid">
       <div>
         <a class="brand" href="index.html"><img src="assets/img/langplayer.svg" alt="" width="28" height="28"><span><span class="lp">Lang</span><span class="rest">Player</span></span></a>
-        <p style="margin:.6em 0 0">Desktop video player for learning languages from films and series.<br>Free software under the GNU GPL v3.0 or later. Built on <a href="https://mpv.io" target="_blank" rel="noopener">mpv</a> and Qt.</p>
+        <p style="margin:.6em 0 0">Watch films and series, understand every line, and learn new words as you go.<br>Free to download and use.</p>
       </div>
       <nav class="footer-links" aria-label="Footer">
         <a href="index.html#features">Features</a>
