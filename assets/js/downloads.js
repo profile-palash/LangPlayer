@@ -16,6 +16,9 @@
 
   var platforms = [
     { id: "linux", match: function (n) { return /\.appimage$/i.test(n); } },
+    { id: "linux-deb", match: function (n) { return /\.deb$/i.test(n); } },
+    { id: "linux-rpm", match: function (n) { return /\.rpm$/i.test(n); } },
+    { id: "linux-pacman", match: function (n) { return /\.pkg\.tar\.zst$/i.test(n); } },
     { id: "windows", match: function (n) { return /windows.*setup.*\.exe$/i.test(n); } },
     { id: "windows-zip", match: function (n) { return /windows.*\.zip$/i.test(n); } },
     { id: "macos", match: function (n) { return /macos.*\.dmg$/i.test(n); } }
