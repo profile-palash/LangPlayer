@@ -1,8 +1,9 @@
 /*
  * Feedback and sponsor forms.
  *
- * Sends the message to Telegram with the bot in config.js (sendMessage).
- * If TELEGRAM_CHAT_ID is empty, or Telegram cannot be reached or refuses,
+ * Sends the message to the Cloudflare Worker in config.js, which forwards
+ * it to Telegram. The bot token lives only in the Worker secret.
+ * If the endpoint is not set up, or cannot be reached or refuses,
  * the form does NOT claim to have sent anything: it says the message was not
  * sent and offers a prefilled GitHub issue on profile-palash/LangPlayer.
  */
@@ -10,8 +11,7 @@
   "use strict";
   var cfg = window.LANGPLAYER_CONFIG || {};
   var repo = cfg.GITHUB_REPO || "profile-palash/LangPlayer";
-  var token = String(cfg.TELEGRAM_BOT_TOKEN || "").trim();
-  var chatId = String(cfg.TELEGRAM_CHAT_ID || "").trim();
+  var endpoint = String(cfg.FORM_ENDPOINT || "").trim();
 
   function val(form, name) {
     var els = form.elements[name];
@@ -39,6 +39,8 @@
       data.tier = val(form, "tier");
       data.message = val(form, "message");
     }
+    data.website_hp = val(form, "website_hp");
+    data.page = location.href.split("#")[0];
     return data;
   }
 
@@ -76,31 +78,6 @@
       "&body=" + encodeURIComponent(body) + "&labels=" + encodeURIComponent(label);
   }
 
-  function telegramText(d) {
-    var lines = [];
-    function add(label, value) { if (value) lines.push(label + ": " + value); }
-    if (d.kind === "feedback") {
-      var names = { bug: "Bug report", feature: "Feature request", general: "General feedback" };
-      lines.push("LangPlayer - " + (names[d.type] || "Feedback"), "");
-      add("Summary", d.summary);
-      add("Platform", d.platform);
-      add("Version", d.version);
-      add("Name", d.name);
-      add("Email", d.email);
-      lines.push("", d.details);
-    } else {
-      lines.push("LangPlayer - Sponsor request", "");
-      add("Company", d.company);
-      add("Website", d.companyUrl);
-      add("Contact", d.contactName);
-      add("Email", d.email);
-      add("Interest", d.tier);
-      lines.push("", d.message);
-    }
-    lines.push("", "From " + location.href.split("#")[0]);
-    return lines.join("\n").slice(0, 4000);
-  }
-
   function show(status, cls, html) {
     status.className = "form-status " + cls;
     status.innerHTML = html;
@@ -130,7 +107,7 @@
       if (!form.reportValidity()) return;
       var d = collect(form);
 
-      if (!token || !chatId) {
+      if (!endpoint || endpoint.indexOf("YOUR-SUBDOMAIN") !== -1) {
         notSent(status, d, "Messages to the developer are not set up yet.");
         return;
       }
@@ -143,10 +120,10 @@
       var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
       var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
 
-      fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
+      fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: chatId, text: telegramText(d), disable_web_page_preview: true }),
+        body: JSON.stringify(d),
         signal: ctrl ? ctrl.signal : undefined
       })
         .then(function (r) {
@@ -156,7 +133,7 @@
           if (res.ok && res.body && res.body.ok) {
             show(status, "ok", "Thank you! Your message was sent to the LangPlayer team.");
             form.reset();
-          } else if (res.body && res.body.error_code === 429) {
+          } else if (res.body && res.body.error === "rate_limited") {
             show(status, "err", "Too many messages right now. Please wait a minute and try again.");
           } else {
             notSent(status, d, "The message could not be delivered right now.");
