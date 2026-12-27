@@ -68,56 +68,15 @@ Keep the file names in the same pattern, because the download buttons find files
 
 ## Forms and Telegram
 
-The feedback form (`feedback.html`) and the sponsor form (`sponsor.html`) send the message from the visitor's browser straight to Telegram through the bot **@langplayer_bot**.
+The feedback form (`feedback.html`) and sponsor form (`sponsor.html`) send
+to a small Cloudflare Worker (`worker/`), which forwards the message to
+Telegram through **@langplayer_bot**. The bot token is a Cloudflare secret
+only — it is not in this repo or the website. See `worker/README.md` for
+deploy, secret and BotFather revoke steps (safe order: Worker first,
+revoke last).
 
-The settings are in `assets/js/config.js`:
-
-- `TELEGRAM_BOT_TOKEN`: the token of @langplayer_bot. It is already filled in.
-- `TELEGRAM_CHAT_ID`: the chat that receives the messages. It is set to the owner's private chat with @langplayer_bot (`1568043342`).
-
-### Changing the chat
-
-The owner has already sent `/start` to @langplayer_bot, so the bot can message that chat. To send messages to a different chat instead:
-
-1. Send `/start` (or any message) to @langplayer_bot from that chat.
-2. On your own computer, open (replace `<TOKEN>` with the bot token):
-
-   ```sh
-   curl "https://api.telegram.org/bot<TOKEN>/getUpdates"
-   ```
-
-3. Look for `"chat":{"id":...}` and put that number in `TELEGRAM_CHAT_ID` in `assets/js/config.js`, then commit and push.
-
-After publishing, send a test message from the website and check that it arrives in Telegram.
-
-### If the chat id is empty or delivery fails
-
-If `TELEGRAM_CHAT_ID` is empty, the forms do not say the message was sent. They tell the visitor the message was **not** sent and offer a link that opens a prefilled GitHub issue on `profile-palash/LangPlayer`. The same happens if Telegram cannot be reached or refuses the message. GitHub issues are public, and creating one needs a GitHub account.
-
-### Security note
-
-Because the site is public and static, the bot token in `assets/js/config.js` can be read by anyone who opens the site or the repository. Anyone with the token can control @langplayer_bot: read messages sent to it, send messages as the bot, or change its settings. If that is a concern, get a new token from BotFather (`/revoke`) and deliver form messages through a server-side step that keeps the token secret.
-
-## Sponsors
-
-The homepage has a **Sponsors** section. It reads `assets/data/sponsors.json`. While the list is empty it shows "No sponsors yet" with a link to the sponsor form.
-
-To add a sponsor, put the logo in `assets/img/sponsors/` and add an entry:
-
-```json
-{
-  "sponsors": [
-    { "name": "Example Company", "url": "https://example.com", "logo": "assets/img/sponsors/example.svg", "tagline": "Optional short line" }
-  ]
-}
-```
-
-`url`, `logo` and `tagline` are optional.
-
-## Support
-
-Buy Me a Coffee: <https://buymeacoffee.com/palash.hossain>
-
-## Licence
-
-LangPlayer is free software under the GNU General Public License v3.0 or later. See `LICENSE`.
+`assets/js/config.js` only holds the public Worker address
+(`FORM_ENDPOINT`). If the endpoint is not set up or delivery fails, the
+forms say the message was **not** sent and offer a prefilled GitHub issue
+on `profile-palash/LangPlayer` instead. GitHub issues are public, and
+creating one needs a GitHub account.
