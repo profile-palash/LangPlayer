@@ -65,15 +65,15 @@
       <article class="doc-content">
         <p class="eyebrow">Legal</p>
         <h1>Privacy Policy</h1>
-        <p><strong>Effective date:</strong> 25 December 2026</p>
+        <p><strong>Effective date:</strong> 30 December 2026</p>
         <p>This policy explains what information the LangPlayer website and the LangPlayer desktop app handle, where it goes, and how to ask about it. LangPlayer is made by Md Palash Hossain.</p>
 
         <h2 id="summary">In short</h2>
         <ul>
           <li>The website has no accounts, no visitor tracking, and it doesn't set cookies of its own.</li>
           <li>The only information you give the website is what you type into the feedback or sponsor form.</li>
-          <li>LangPlayer is completely free to use. There is no LangPlayer account and no subscription. Google sign-in is only for backing up to your own Google Drive.</li>
-          <li>The desktop app does not track how you use it. It keeps your settings and saved words on your computer, and only goes online for features you use, such as playing a link, translating, looking up words, downloading subtitles or a helper for creating subtitles, or backing up to your own Google Drive.</li>
+          <li>LangPlayer is completely free to use. There is no LangPlayer account and no subscription. Google sign-in is only for the Google backup add-on, to back up to your own Google Drive.</li>
+          <li>The desktop app does not track how you use it. It keeps your settings and saved words on your computer, and only goes online for features and add-ons you use, such as playing a link, translating with an online translation add-on, looking up words, downloading subtitles or an add-on, or backing up with a backup add-on.</li>
         </ul>
 
         <h2 id="hosting">Hosting and loading the website</h2>
@@ -94,10 +94,10 @@
         <h2 id="app-local">The desktop app: what stays on your computer</h2>
         <p>LangPlayer keeps the following on your computer:</p>
         <ul>
-          <li><strong>Settings</strong>, in the app's settings storage: Linux <code>~/.config/LangPlayer/LangPlayer.conf</code>, Windows registry <code>HKEY_CURRENT_USER\Software\LangPlayer\LangPlayer</code>, macOS <code>~/Library/Preferences/com.langplayer.LangPlayer.plist</code>. This includes your languages, layout and playback settings, the list of recently opened files, keys you enter for translation services, and, if you use Google sign-in, the Google sign-in details, your Google email address and the sign-in token. These are stored in plain text, readable by anyone who can open the file.</li>
+          <li><strong>Settings</strong>, in the app's settings storage: Linux <code>~/.config/LangPlayer/LangPlayer.conf</code>, Windows registry <code>HKEY_CURRENT_USER\Software\LangPlayer\LangPlayer</code>, macOS <code>~/Library/Preferences/com.langplayer.LangPlayer.plist</code>. This includes your languages, layout and playback settings, the list of recently opened files, settings for add-ons you install (including a key you enter for the Context AI add-on), and, if you use Google sign-in for Google backup, your Google email address and sign-in token. These are stored in plain text, readable by anyone who can open the file.</li>
           <li><strong>Saved words</strong>, with the surrounding subtitle lines, definitions, and your learning progress, in a file called <code>words.sqlite</code> in the app's data folder.</li>
           <li><strong>Remembered translations</strong>, in <code>translations.json</code> in the same data folder.</li>
-          <li><strong>Helpers you download</strong> so LangPlayer can create subtitles from the dialogue, in the app's data folder.</li>
+          <li><strong>Add-ons you install</strong> and files they download for you (for example voices, dictionaries or subtitle-creating helpers), in the app's data folder. An installed add-on runs on your computer, so only install add-ons you trust.</li>
         </ul>
         <p>The app doesn't send usage statistics or crash reports anywhere. Any technical notes it makes stay on your computer unless you choose to send them yourself.</p>
 
@@ -105,17 +105,18 @@
         <p>The app contacts outside services only for features you use:</p>
         <ul>
           <li><strong>Playing a link:</strong> opening a video link connects to the website or computer that hosts it.</li>
-          <li><strong>Translation:</strong> the subtitle text to translate is sent to the service you picked. Google Translate and MyMemory are the free channels; they need Google sign-in, and when you use MyMemory while signed in, your Google email address is sent with the request. Other translation choices you can pick use the personal key you entered for that service.</li>
-          <li><strong>Word explanations:</strong> when you ask LangPlayer to explain a word in context, the word and the surrounding subtitle lines are sent to the explanation service you chose, using your personal key for it.</li>
-          <li><strong>Dictionary and pronunciation:</strong> the word you look up is sent to an online dictionary (Wiktionary or dictionaryapi.dev). Pronunciation is spoken by your computer's own voice; no recording of the word is downloaded.</li>
+          <li><strong>Translation:</strong> translation is done by a translation add-on you install. With an online translation add-on, the subtitle text to translate is sent to the online service that add-on uses. With the offline translation add-on, translation happens on your computer. Translation does not need Google sign-in.</li>
+          <li><strong>Word explanations:</strong> word help is done by the Context AI add-on you install. When you ask it to explain a word, the word and the surrounding subtitle lines are sent to the service you chose in that add-on's settings, using your personal key for it.</li>
+          <li><strong>Dictionary and pronunciation:</strong> the word you look up is sent to an online dictionary (Wiktionary or dictionaryapi.dev). Pronunciation is spoken on your computer, by your computer's own voice or by a voice add-on you installed; the word is not sent online for pronunciation.</li>
           <li><strong>OpenSubtitles:</strong> when you search for subtitles, your search text and chosen language are sent to OpenSubtitles.com.</li>
-          <li><strong>Creating subtitles:</strong> when you download a helper for turning dialogue into subtitles, it comes from Hugging Face. Listening to your film and writing the subtitles happens on your computer.</li>
+          <li><strong>Creating subtitles:</strong> this is done by a speech add-on you install. When you download its helper or model for turning dialogue into subtitles, it comes from the place that add-on lists. Listening to your film and writing the subtitles happens on your computer.</li>
+          <li><strong>Add-ons and games:</strong> the add-on list and add-on downloads come from GitHub. Practice games are add-ons too: a game you install is given the saved words in your current Practice filter, read-only, on your computer. LangPlayer keeps your score and progress.</li>
         </ul>
         <p>Each of these services handles what it receives under its own privacy policy.</p>
 
-        <h2 id="app-google">The desktop app: Google sign-in and Drive backups</h2>
-        <p>Google sign-in is optional and is only used for backup to your own Google Drive. There is no LangPlayer account and no LangPlayer server. When you sign in, the app asks Google for your email address and access to a hidden app folder in your Google Drive. It keeps your email address and the sign-in token in its settings on your computer.</p>
-        <p>Backups are off by default. If you turn on a schedule or choose "back up now", the app uploads a backup file to that hidden folder in your own Google Drive. The backup contains your saved-words database, your settings and your Context AI prompt template. Because it contains your settings, it can include service keys and sign-in details stored there. Restoring a backup replaces the saved words, settings and prompt template on that computer.</p>
+        <h2 id="app-google">The desktop app: backups and Google sign-in</h2>
+        <p>Backup is done by a backup add-on you install: Local backup keeps backup files in a folder on your computer, and Google backup keeps them in your own Google Drive. There is no LangPlayer account and no LangPlayer server. Google sign-in is optional and is only for Google backup. When you sign in, LangPlayer asks Google for your email address and access to a hidden app folder in your Google Drive, and keeps your email address and sign-in token in its settings on your computer. LangPlayer keeps the sign-in itself and gives the Google backup add-on only temporary access for each backup; the add-on never sees your sign-in secret.</p>
+        <p>Backups are off by default. If you turn on a schedule or choose "Back up now", the backup add-on you picked stores a backup file in its folder or in that hidden Google Drive folder. The backup contains your saved words, your watch history and your LangPlayer settings. It does not contain your Google sign-in, and it does not contain add-on settings such as your Context AI key. Restoring a backup merges the saved words into this computer and keeps this computer's settings.</p>
 
         <h2 id="changes">Changes to this policy</h2>
         <p>I may update this policy when the website or the app changes. The updated version will be posted on this page with a new effective date.</p>
