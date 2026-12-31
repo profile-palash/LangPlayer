@@ -1,5 +1,5 @@
 /*
- * Feedback and sponsor forms.
+ * Feedback form.
  *
  * Sends the message to the Cloudflare Worker in config.js, which forwards
  * it to Telegram. The bot token lives only in the Worker secret.
@@ -23,7 +23,7 @@
   function collect(form) {
     var kind = form.dataset.kind;
     var data = { kind: kind };
-    if (kind === "feedback") {
+    {
       data.type = val(form, "type") || "general";
       data.name = val(form, "name");
       data.email = val(form, "email");
@@ -31,13 +31,6 @@
       data.version = val(form, "version");
       data.summary = val(form, "summary");
       data.details = val(form, "details");
-    } else {
-      data.company = val(form, "company");
-      data.contactName = val(form, "contactName");
-      data.email = val(form, "email");
-      data.companyUrl = val(form, "companyUrl");
-      data.tier = val(form, "tier");
-      data.message = val(form, "message");
     }
     data.website_hp = val(form, "website_hp");
     data.page = location.href.split("#")[0];
@@ -46,7 +39,7 @@
 
   function issueUrl(d) {
     var title, body, label;
-    if (d.kind === "feedback") {
+    {
       var names = { bug: "Bug", feature: "Feature request", general: "Feedback" };
       var labels = { bug: "bug", feature: "enhancement", general: "feedback" };
       title = "[" + (names[d.type] || "Feedback") + "] " + d.summary;
@@ -60,19 +53,6 @@
         "",
         d.details
       ].filter(function (l, i, a) { return l !== "" || a[i - 1] !== ""; }).join("\n");
-    } else {
-      title = "[Sponsor request] " + d.company;
-      label = "sponsor";
-      body = [
-        "**Company:** " + d.company,
-        "**Contact:** " + (d.contactName || "-") + (d.email ? " <" + d.email + ">" : ""),
-        "**Website:** " + (d.companyUrl || "-"),
-        "**Interest:** " + (d.tier || "-"),
-        "",
-        d.message,
-        "",
-        "_Note: this GitHub issue is public. Leave out anything you do not want to be public._"
-      ].join("\n");
     }
     return "https://github.com/" + repo + "/issues/new?title=" + encodeURIComponent(title) +
       "&body=" + encodeURIComponent(body) + "&labels=" + encodeURIComponent(label);
@@ -92,7 +72,7 @@
 
   function notSent(status, d, reason) {
     var url = issueUrl(d);
-    var pub = d.kind === "sponsor" ? " A GitHub issue is public, so leave out anything you would rather keep private." : "";
+    var pub = "";
     show(status, "warn",
       esc(reason) + " Your message was <strong>not</strong> sent. You can send it as a GitHub issue instead (your text is already filled in): " +
       '<a href="' + esc(url) + '" target="_blank" rel="noopener">Open a prefilled GitHub issue</a>.' + esc(pub));

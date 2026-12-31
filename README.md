@@ -1,6 +1,6 @@
 # LangPlayer homepage
 
-The public website for **LangPlayer**, a desktop video player for learning languages from films and series. It explains what LangPlayer does, hosts the user guide and troubleshooting pages, links to the desktop downloads, and has forms for bug reports, feature requests and sponsor requests.
+The public website for **LangPlayer**, a desktop video player for learning languages from films and series. It explains what LangPlayer does, hosts the user guide and troubleshooting pages, links to the desktop downloads, and has forms for bug reports, feature requests.
 
 It is a static site: plain HTML, CSS and JavaScript, with no build step and no GitHub Actions. It is published with GitHub Pages from the `main` branch, root folder. It works on phones and desktops.
 
@@ -10,7 +10,7 @@ Live site: <https://langplayer.palashh.com.bd/>
 
 | Path | What it is |
 |---|---|
-| `index.html` | Homepage: features, quick start, downloads, pricing summary, docs links, feedback, sponsors |
+| `index.html` | Homepage: features, quick start, downloads, pricing summary, docs links, feedback |
 | `pricing.html` | Pricing: Free core vs Pro ($3/month, $24/year), Google account required for both |
 | `contact.html` | Contact / support: account, Pro payment, refund, bug and privacy help |
 | `checkout.html` | Paddle checkout page opened from the app (sandbox/live client tokens) |
@@ -18,15 +18,14 @@ Live site: <https://langplayer.palashh.com.bd/>
 | `guide.html` | User guide (adapted from the desktop app's user guide) |
 | `troubleshooting.html` | Troubleshooting (adapted from the desktop app's troubleshooting guide) |
 | `feedback.html` | Bug report / feature request form |
-| `sponsor.html` | Sponsor request form for companies |
+| `sponsor.html` | Redirect to Pricing (old links) |
 | `404.html` | Not-found page |
 | `.nojekyll` | Tells GitHub Pages to publish the files as they are |
 | `assets/css/style.css` | Styles (dark theme) |
-| `assets/js/config.js` | Site configuration: form Worker address, repository name, Buy Me a Coffee URL (no secrets) |
-| `assets/js/site.js` | Mobile menu, sponsor list |
+| `assets/js/config.js` | Site configuration: form Worker address, repository name (no secrets) |
+| `assets/js/site.js` | Mobile menu |
 | `assets/js/downloads.js` | Points download buttons at the latest release of this repo |
 | `assets/js/forms.js` | Sends the forms to Telegram, or offers a prefilled GitHub issue |
-| `assets/data/sponsors.json` | Sponsors shown on the homepage (empty for now) |
 | `assets/img/` | Logo and screenshots from the desktop app |
 | `LICENSE` | GNU GPL v3 (same licence as LangPlayer) |
 
@@ -72,7 +71,7 @@ Keep the file names in the same pattern, because the download buttons find files
 
 ## Forms and Telegram
 
-The feedback form (`feedback.html`) and sponsor form (`sponsor.html`) send
+The feedback form (`feedback.html`) sends
 to a small Cloudflare Worker (`worker/`), which forwards the message to
 Telegram through **@langplayer_bot**. The bot token is a Cloudflare secret
 only — it is not in this repo or the website. See `worker/README.md` for
