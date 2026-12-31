@@ -4,13 +4,17 @@ The public website for **LangPlayer**, a desktop video player for learning langu
 
 It is a static site: plain HTML, CSS and JavaScript, with no build step and no GitHub Actions. It is published with GitHub Pages from the `main` branch, root folder. It works on phones and desktops.
 
-Live site (after enabling Pages): <https://profile-palash.github.io/LangPlayer/>
+Live site: <https://langplayer.palashh.com.bd/>
 
 ## Files
 
 | Path | What it is |
 |---|---|
-| `index.html` | Homepage: features, quick start, downloads, docs links, feedback, sponsors |
+| `index.html` | Homepage: features, quick start, downloads, pricing summary, docs links, feedback, sponsors |
+| `pricing.html` | Pricing: Free core vs Pro ($3/month, $24/year), Google account required for both |
+| `contact.html` | Contact / support: account, Pro payment, refund, bug and privacy help |
+| `checkout.html` | Paddle checkout page opened from the app (sandbox/live client tokens) |
+| `privacy.html` / `terms.html` / `refund.html` | Privacy Policy, Terms of Service, Refund Policy (refund link is footer-only) |
 | `guide.html` | User guide (adapted from the desktop app's user guide) |
 | `troubleshooting.html` | Troubleshooting (adapted from the desktop app's troubleshooting guide) |
 | `feedback.html` | Bug report / feature request form |
@@ -18,7 +22,7 @@ Live site (after enabling Pages): <https://profile-palash.github.io/LangPlayer/>
 | `404.html` | Not-found page |
 | `.nojekyll` | Tells GitHub Pages to publish the files as they are |
 | `assets/css/style.css` | Styles (dark theme) |
-| `assets/js/config.js` | Site configuration: Telegram bot token and chat id, repository name, Buy Me a Coffee URL |
+| `assets/js/config.js` | Site configuration: form Worker address, repository name, Buy Me a Coffee URL (no secrets) |
 | `assets/js/site.js` | Mobile menu, sponsor list |
 | `assets/js/downloads.js` | Points download buttons at the latest release of this repo |
 | `assets/js/forms.js` | Sends the forms to Telegram, or offers a prefilled GitHub issue |
