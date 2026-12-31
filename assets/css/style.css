@@ -77,7 +77,7 @@ kbd {
 /* Keep the version label beside the brand, and the buttons on the right. */
 .nav > .badge { margin-right: auto; }
 .nav-actions { margin-left: auto; }
-/* The links from Features to Sponsor sit in the middle of the bar, whether or not the version label is shown. */
+/* The links from Features to Report / Request sit in the middle of the bar, whether or not the version label is shown. */
 .site-header .nav { position: relative; }
 .site-header .nav-links { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 .nav-actions .btn { white-space: nowrap; }
@@ -110,7 +110,6 @@ kbd {
 .btn-primary { background: var(--primary-container); color: #002B38; }
 .btn-secondary { background: var(--surface-high); color: var(--on); border-color: var(--outline-variant); }
 .btn-outline { background: transparent; color: var(--primary); border-color: var(--outline-variant); }
-.btn-coffee { background: #FFDD00; color: #1a1a1a; }
 .btn-sm { padding: 7px 12px; font-size: .88rem; }
 .btn-block { width: 100%; }
 .btn svg { width: 18px; height: 18px; flex: none; }
@@ -167,14 +166,7 @@ figure { margin: 0; }
 .install-notes summary { cursor: pointer; font-weight: 600; }
 .install-notes details > div { color: var(--on-variant); padding-top: 8px; }
 
-/* Sponsors */
-.sponsor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
-.sponsor { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 110px; padding: 16px; text-align: center;
   background: var(--surface-low); border: 1px solid var(--outline-variant); border-radius: var(--radius-md); color: var(--on); }
-.sponsor img { max-height: 56px; width: auto; }
-.sponsor small { color: var(--on-variant); }
-.sponsor-empty { text-align: center; padding: 36px 20px; border: 1px dashed var(--outline-variant); border-radius: var(--radius-md); color: var(--on-variant); }
-.sponsor-empty p { margin-bottom: 14px; }
 
 /* Support band */
 .support-band { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center;
@@ -259,7 +251,6 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); outlin
     background: var(--bg-lowest); border-bottom: 1px solid var(--outline-variant); padding: 8px 24px 16px; }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 10px 0; border-bottom: 1px solid var(--surface-high); }
-  .nav .btn-coffee { display: none; }
 }
 @media (max-width: 760px) {
   .menu-toggle { display: inline-flex; }
@@ -267,7 +258,6 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); outlin
     background: var(--bg-lowest); border-bottom: 1px solid var(--outline-variant); padding: 8px 24px 16px; }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 10px 0; border-bottom: 1px solid var(--surface-high); }
-  .nav .btn-coffee { display: none; }
 }
 @media (max-width: 600px) {
   .container, .site-header > .container { padding: 0 16px; }
