@@ -19,6 +19,7 @@
     <section class="checkout-box">
       <h1>LangPlayer Pro</h1>
       <p id="status">Opening secure checkout…</p>
+      <p>Pro is $3 per month or $24 per year. No free trial. Cancel anytime. 7-day refund.</p>
       <p>Payment is handled by Paddle. LangPlayer never sees your card details.</p>
       <p><a href="index.html">Back to LangPlayer</a></p>
     </section>
@@ -42,12 +43,12 @@
     function plain(text) { status.textContent = text; }
 
     if (!/^txn_[A-Za-z0-9]+$/.test(transactionId)) {
-      plain("Open checkout from LangPlayer: Settings → Pro → choose monthly or yearly.");
+      plain("This checkout link is not complete, so checkout cannot open. Please go back to LangPlayer, open Settings → Pro, and choose monthly or yearly again. You have not been charged.");
     } else if (!token || (env === "sandbox" && !token.startsWith("test_")) ||
                (env === "live" && !token.startsWith("live_"))) {
-      plain("Checkout is not ready yet. Please try again later.");
+      plain("Checkout is not ready yet, so payment cannot be taken right now. You have not been charged. Please try again later from LangPlayer Settings → Pro.");
     } else if (typeof Paddle === "undefined") {
-      plain("Checkout could not load. Check your connection and refresh this page.");
+      plain("Checkout could not load. You have not been charged. Check your internet connection, then refresh this page. If it still does not load, go back to LangPlayer Settings → Pro and try again.");
     } else {
       if (env === "sandbox") Paddle.Environment.set("sandbox");
       Paddle.Initialize({
@@ -55,6 +56,8 @@
         eventCallback: function (event) {
           if (event.name === "checkout.completed") {
             plain("Payment done. Go back to LangPlayer and tap Refresh in Settings → Pro.");
+          } else if (event.name === "checkout.error" || event.name === "checkout.failed") {
+            plain("Payment did not go through, so Pro is not active yet. Check your payment details and try again, or close this page and reopen checkout from LangPlayer Settings → Pro.");
           } else if (event.name === "checkout.closed") {
             plain("Checkout closed. You can reopen it from LangPlayer Settings → Pro.");
           }

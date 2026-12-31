@@ -253,7 +253,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); outlin
   .toc ol { display: flex; flex-wrap: wrap; border-left: 0; gap: 2px 4px; }
 }
 /* Below this width the full desktop bar no longer fits on one line, so use the menu button. */
-@media (max-width: 1240px) {
+@media (max-width: 1400px) {
   .menu-toggle { display: inline-flex; }
   .nav-links { display: none; position: absolute; top: 60px; left: 0; right: 0; transform: none; flex-direction: column; align-items: stretch; gap: 0;
     background: var(--bg-lowest); border-bottom: 1px solid var(--outline-variant); padding: 8px 24px 16px; }
@@ -282,7 +282,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); outlin
   form.lp-form, .support-band { padding: 18px; }
 }
 /* The opened menu on narrow screens spans the full width below the bar, not the centred desktop position. */
-@media (max-width: 1240px) {
+@media (max-width: 1400px) {
   .site-header .nav-links { top: 60px; left: 0; right: 0; transform: none; }
 }
 
